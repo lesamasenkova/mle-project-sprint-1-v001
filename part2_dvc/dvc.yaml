@@ -1,0 +1,17 @@
+stages:
+  split:
+    cmd: python scripts/split.py
+    deps: [scripts/split.py, data/clean.csv, requirements.txt]
+    params: [split]
+    outs: [data/train.csv, data/test.csv]
+  train:
+    cmd: python scripts/train.py
+    deps: [scripts/train.py, data/train.csv, requirements.txt]
+    params: [model]
+    outs: [models/baseline.joblib]
+  evaluate:
+    cmd: python scripts/evaluate.py
+    deps: [scripts/evaluate.py, data/train.csv, data/test.csv, models/baseline.joblib, requirements.txt]
+    metrics:
+      - metrics.json:
+          cache: false

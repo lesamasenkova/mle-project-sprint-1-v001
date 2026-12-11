@@ -160,3 +160,6 @@ cython_debug/
 #.idea/
 
 *.csv
+.venv-housing/
+part2_dvc/models/*.joblib
+*.zip
